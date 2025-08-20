@@ -9,7 +9,8 @@ import {
   Clock,
   X,
   AlertTriangle,
-  Share,
+  Clipboard,
+  ClockIcon,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase";
 
@@ -381,20 +382,23 @@ export default function PollPage() {
                 </div>
               )}
 
-              <button
-                className="ml-auto text-gray-400 hover:text-purple-400 transition-colors cursor-pointer"
-                onClick={() => {
-                  navigator.clipboard.writeText(
-                    `${window.location.origin}/p/${pollId}`
-                  );
-                  setShowCopiedMessage(true);
-                  setTimeout(() => {
-                    setShowCopiedMessage(false);
-                  }, 2000);
-                }}
-              >
-                <Share className="w-4 h-4 mr-2" />
-              </button>
+              <div className="flex items-center ml-auto">
+                <button
+                  className="ml-auto text-gray-400 hover:text-purple-400 transition-colors cursor-pointer"
+                  onClick={() => {
+                    navigator.clipboard.writeText(
+                      `${window.location.origin}/p/${pollId}`
+                    );
+                    setShowCopiedMessage(true);
+                    setTimeout(() => {
+                      setShowCopiedMessage(false);
+                    }, 2000);
+                  }}
+                >
+                  <Clipboard className="w-4 h-4 mr-2" />
+                </button>
+                <span className="text-gray-400">Share Poll</span>
+              </div>
             </div>
           </div>
 
