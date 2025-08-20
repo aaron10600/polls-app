@@ -2,7 +2,15 @@
 
 import { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
-import { Check, Users, Calendar, Clock, X, AlertTriangle } from "lucide-react";
+import {
+  Check,
+  Users,
+  Calendar,
+  Clock,
+  X,
+  AlertTriangle,
+  Share,
+} from "lucide-react";
 import { createClient } from "@/lib/supabase";
 
 interface Poll {
@@ -49,6 +57,7 @@ export default function PollPage() {
   const [isVoting, setIsVoting] = useState(false);
   const [showNameModal, setShowNameModal] = useState(false);
   const [totalVotes, setTotalVotes] = useState(0);
+  const [showCopiedMessage, setShowCopiedMessage] = useState(false);
 
   const [rateLimit, setRateLimit] = useState<RateLimit>({
     actions: 0,
@@ -371,6 +380,21 @@ export default function PollPage() {
                   Expired
                 </div>
               )}
+
+              <button
+                className="ml-auto text-gray-400 hover:text-purple-400 transition-colors cursor-pointer"
+                onClick={() => {
+                  navigator.clipboard.writeText(
+                    `${window.location.origin}/p/${pollId}`
+                  );
+                  setShowCopiedMessage(true);
+                  setTimeout(() => {
+                    setShowCopiedMessage(false);
+                  }, 2000);
+                }}
+              >
+                <Share className="w-4 h-4 mr-2" />
+              </button>
             </div>
           </div>
 
@@ -387,6 +411,17 @@ export default function PollPage() {
                     wait {timeRemaining} seconds.
                   </p>
                 </div>
+              </div>
+            </div>
+          )}
+
+          {showCopiedMessage && (
+            <div className="p-4 mx-6 mt-6 bg-green-500/20 border-2 border-green-500 rounded-xl">
+              <div className="flex items-center space-x-3">
+                <Check className="w-5 h-5 text-green-400 flex-shrink-0" />
+                <p className="text-green-400 font-medium">
+                  Poll link copied to clipboard!
+                </p>
               </div>
             </div>
           )}
